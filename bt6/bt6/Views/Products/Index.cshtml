@@ -1,0 +1,45 @@
+﻿@model IEnumerable<bt6.Models.Product>
+
+<h2>Product List</h2>
+
+@if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+{
+    <a asp-action="Create" class="btn btn-success">Create</a>
+}
+
+<table class="table">
+
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Image</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Price</td>
+            <td>@item.Category?.Name</td>
+            <td>
+                <img src="@item.ImageUrl" width="120" />
+            </td>
+
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+
+                @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                {
+                    <text> | </text>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+
+                    <text> | </text>
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                }
+            </td>
+        </tr>
+    }
+
+</table>

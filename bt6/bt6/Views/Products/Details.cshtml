@@ -1,0 +1,19 @@
+﻿@model bt6.Models.Product
+
+<h2>Product Details</h2>
+
+<div>
+    <h3>@Model.Name</h3>
+
+    <p><b>Price:</b> @Model.Price</p>
+
+    <p><b>Description:</b> @Model.Description</p>
+
+    <p><b>Category:</b> @Model.Category?.Name</p>
+
+    <img src="@Model.ImageUrl" width="300" />
+</div>
+
+<br />
+
+<a asp-action="Index" class="btn btn-primary">Back</a>
